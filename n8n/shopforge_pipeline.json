@@ -1,0 +1,394 @@
+{
+  "name": "ShopForge Draft Approval and TikTok Post",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "shopforge-pipeline",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "7e572e2d-b13f-41a6-9a86-6c6d2a8218cb",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.body.name || '' }}"
+            },
+            {
+              "id": "url",
+              "name": "url",
+              "type": "string",
+              "value": "={{ $json.body.url || '' }}"
+            },
+            {
+              "id": "audience",
+              "name": "audience",
+              "type": "string",
+              "value": "={{ $json.body.audience || '' }}"
+            },
+            {
+              "id": "angle",
+              "name": "angle",
+              "type": "string",
+              "value": "={{ $json.body.angle || '' }}"
+            },
+            {
+              "id": "category",
+              "name": "category",
+              "type": "string",
+              "value": "={{ $json.body.category || '' }}"
+            },
+            {
+              "id": "price",
+              "name": "price",
+              "type": "string",
+              "value": "={{ $json.body.price || '' }}"
+            },
+            {
+              "id": "commission_rate",
+              "name": "commission_rate",
+              "type": "string",
+              "value": "={{ $json.body.commission_rate || '' }}"
+            },
+            {
+              "id": "key_benefit",
+              "name": "key_benefit",
+              "type": "string",
+              "value": "={{ $json.body.key_benefit || '' }}"
+            },
+            {
+              "id": "pain_point",
+              "name": "pain_point",
+              "type": "string",
+              "value": "={{ $json.body.pain_point || '' }}"
+            },
+            {
+              "id": "proof",
+              "name": "proof",
+              "type": "string",
+              "value": "={{ $json.body.proof || '' }}"
+            },
+            {
+              "id": "cta",
+              "name": "cta",
+              "type": "string",
+              "value": "={{ $json.body.cta || '' }}"
+            },
+            {
+              "id": "use_ai",
+              "name": "use_ai",
+              "type": "boolean",
+              "value": "={{ $json.body.use_ai || false }}"
+            },
+            {
+              "id": "approve_now",
+              "name": "approve_now",
+              "type": "boolean",
+              "value": "={{ $json.body.approve_now || false }}"
+            },
+            {
+              "id": "auto_post",
+              "name": "auto_post",
+              "type": "boolean",
+              "value": "={{ $json.body.auto_post || false }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ad31c6fe-2d26-4475-b8d6-39ec557f1a1f",
+      "name": "Prepare Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/draft",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SHOPFORGE_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "1eca4806-c0cb-4f22-bfd8-9dfce4e53b68",
+      "name": "Create Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $('Prepare Payload').item.json.approve_now }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "05a60cd6-c55f-4601-95a5-a7508e6da26a",
+      "name": "Approve Now?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/approve",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SHOPFORGE_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ product_slug: $json.product_slug }) }}",
+        "options": {}
+      },
+      "id": "73bdc1ef-05f4-4877-8a10-d8e115caf66b",
+      "name": "Approve Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $('Prepare Payload').item.json.auto_post }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "7f60ff22-b458-4f6b-ad06-d38662c82958",
+      "name": "Auto Post?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/auto-post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SHOPFORGE_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ product_slug: $json.product_slug }) }}",
+        "options": {}
+      },
+      "id": "7e6bca10-4f17-457b-bec4-d4033c1f1f30",
+      "name": "Auto Post To TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1660,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, draft: $('Create Draft').item.json, approved: $json, auto_post_requested: $('Prepare Payload').item.json.auto_post }) }}"
+      },
+      "id": "5898f60f-d8d8-4d84-87d9-9c0d61a06755",
+      "name": "Respond Approved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, draft: $('Create Draft').item.json, approved: $('Approve Draft').item.json, posted: $json }) }}"
+      },
+      "id": "e6d8f744-0a14-4952-ae4b-9982d749e030",
+      "name": "Respond Posted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1900,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, draft: $('Create Draft').item.json, message: 'Draft created and waiting for approval.' }) }}"
+      },
+      "id": "7adfab28-4858-4f18-9f99-18f25caab7cf",
+      "name": "Respond Draft Only",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1180,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Payload": {
+      "main": [
+        [
+          {
+            "node": "Create Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Draft": {
+      "main": [
+        [
+          {
+            "node": "Approve Now?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve Now?": {
+      "main": [
+        [
+          {
+            "node": "Approve Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Draft Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve Draft": {
+      "main": [
+        [
+          {
+            "node": "Auto Post?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Post?": {
+      "main": [
+        [
+          {
+            "node": "Auto Post To TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Post To TikTok": {
+      "main": [
+        [
+          {
+            "node": "Respond Posted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "6f24724c-63dc-4a05-a449-7f337dceee8f"
+}

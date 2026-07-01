@@ -1,0 +1,140 @@
+{
+  "name": "ShopForge Growth Video Post",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "shopforge-growth-post",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "35bf929f-381e-48af-803e-ee711599a88a",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "growth_slug",
+              "name": "growth_slug",
+              "type": "string",
+              "value": "={{ $json.body.growth_slug || '' }}"
+            },
+                        {
+                            "id": "output_dir",
+                            "name": "output_dir",
+                            "type": "string",
+                            "value": "={{ $json.body.output_dir || '' }}"
+                        },
+                        {
+                            "id": "post_mode",
+                            "name": "post_mode",
+                            "type": "string",
+                            "value": "={{ $json.body.post_mode || 'draft' }}"
+                        }
+                    ]
+                },
+        "options": {}
+      },
+      "id": "45d27435-e63a-4ab6-8e7d-f77206c80799",
+      "name": "Prepare Growth Post",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/auto-post-output",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SHOPFORGE_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "a0614b42-cd0f-4d17-bcc5-1a1e0cf35c26",
+      "name": "Post Growth Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, posted: $json }) }}"
+      },
+      "id": "86e4a0b9-57cd-4fc3-8d64-fa5f9355dd3b",
+      "name": "Respond Posted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        940,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Growth Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Growth Post": {
+      "main": [
+        [
+          {
+            "node": "Post Growth Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Growth Video": {
+      "main": [
+        [
+          {
+            "node": "Respond Posted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "2660ef03-a273-4c92-b628-58cde780f90a"
+}

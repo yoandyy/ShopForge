@@ -1,0 +1,234 @@
+{
+  "name": "ShopForge Daily TikTok Post",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "6770dbf9-ccff-47f5-95d5-9320f65296ef",
+      "name": "Daily 7AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/next-ready",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SHOPFORGE_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({}) }}",
+        "options": {}
+      },
+      "id": "a7dd1e5c-9e55-4b42-a3e9-3eb866355b75",
+      "name": "Get Next Ready Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.found }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "31d0b737-f862-4997-b645-7360fb0bba9d",
+      "name": "Draft Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/auto-post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SHOPFORGE_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ product_slug: $json.product_slug }) }}",
+        "options": {}
+      },
+      "id": "de49b05c-9fa1-478a-b342-6b278f701c5b",
+      "name": "Auto Post Top Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "status",
+              "name": "status",
+              "type": "string",
+              "value": "posted"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "type": "string",
+              "value": "={{ 'Posted ' + ($json.product || $json.product_slug || 'draft') + ' to TikTok.' }}"
+            },
+            {
+              "id": "posted_url",
+              "name": "posted_url",
+              "type": "string",
+              "value": "={{ $json.posted_url || '' }}"
+            },
+            {
+              "id": "publish_id",
+              "name": "publish_id",
+              "type": "string",
+              "value": "={{ $json.publish_id || '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "acbb220d-bab6-4424-b513-61a154f778cb",
+      "name": "Posting Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1180,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "status",
+              "name": "status",
+              "type": "string",
+              "value": "idle"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "type": "string",
+              "value": "No ready_to_post drafts were available at 7 AM."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bbd1aeed-51f7-40a7-9ca3-5340ad6ca3ae",
+      "name": "No Draft Available",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        940,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 7AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Next Ready Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Next Ready Draft": {
+      "main": [
+        [
+          {
+            "node": "Draft Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Found?": {
+      "main": [
+        [
+          {
+            "node": "Auto Post Top Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Draft Available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Post Top Draft": {
+      "main": [
+        [
+          {
+            "node": "Posting Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "e9ced7ee-1851-416d-8426-562cc7767f5f"
+}
