@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopForge TikTok Callback</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f1e8;
+      --panel: #fffaf4;
+      --text: #1f1a17;
+      --muted: #6b5d53;
+      --accent: #b88746;
+      --border: #e7d8c9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 56px 20px 72px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    p {
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+    }
+    a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="panel">
+      <h1>TikTok authorization received</h1>
+      <p>
+        This page is the ShopForge web callback destination for TikTok account authorization.
+      </p>
+      <p>
+        After a user approves TikTok access, TikTok redirects back to this URL so the ShopForge
+        workflow can continue the account-linking and publishing setup.
+      </p>
+      <div class="note">
+        Review note: this callback page exists as part of the ShopForge web integration path used
+        for TikTok developer app configuration and review.
+      </div>
+      <p style="margin-top: 22px;">
+        Return to <a href="../../">ShopForge</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

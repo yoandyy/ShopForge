@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopForge Legal</title>
+  <title>ShopForge</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f1ea;
+      --bg: #f7f1e8;
       --panel: #fffaf4;
+      --panel-strong: #fff4e3;
       --text: #1f1a17;
       --muted: #6b5d53;
       --accent: #b88746;
+      --accent-dark: #8e6129;
       --border: #e7d8c9;
+      --shadow: 0 24px 70px rgba(73, 50, 24, 0.12);
     }
     * { box-sizing: border-box; }
     body {
@@ -22,51 +25,264 @@
       color: var(--text);
       line-height: 1.6;
     }
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
+    a {
+      color: inherit;
     }
-    .panel {
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .nav,
+    .hero,
+    .section,
+    .footer {
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 32px;
+      box-shadow: var(--shadow);
     }
-    h1 {
-      margin-top: 0;
-      font-size: 2rem;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
     }
-    p {
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
       color: var(--muted);
+      font-size: 0.95rem;
     }
-    .links {
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      padding: 34px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 4vw, 3.7rem);
+      line-height: 1.05;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+    }
+    .button-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .button-secondary {
+      background: white;
+      color: var(--accent-dark);
+    }
+    .hero-card {
+      background: linear-gradient(180deg, var(--panel-strong), white);
+      border: 1px solid var(--border);
+      padding: 22px;
+    }
+    .mini-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+    .checklist {
       display: grid;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 18px;
     }
-    a {
-      display: block;
-      text-decoration: none;
-      color: var(--text);
+    .checklist div {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .section {
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .section h2 {
+      margin-top: 0;
+      font-size: 1.55rem;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+    .card {
       border: 1px solid var(--border);
       background: white;
-      padding: 18px 20px;
+      padding: 20px;
     }
-    strong {
-      color: var(--accent);
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+      color: var(--accent-dark);
+    }
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .step {
+      border-left: 4px solid var(--accent);
+      background: white;
+      padding: 14px 16px;
+    }
+    .footer {
+      padding: 22px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .footer-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="panel">
-      <h1>ShopForge Legal Pages</h1>
-      <p>Public legal documents for ShopForge app review and platform integrations.</p>
-      <div class="links">
-        <a href="./terms/"><strong>Terms of Service</strong><br>View the ShopForge Terms of Service</a>
-        <a href="./privacy/"><strong>Privacy Policy</strong><br>View the ShopForge Privacy Policy</a>
+  <main class="page">
+    <section class="nav">
+      <div class="brand">ShopForge</div>
+      <div class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#integration">TikTok Integration</a>
+        <a href="./terms/">Terms</a>
+        <a href="./privacy/">Privacy</a>
       </div>
-    </div>
+    </section>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Content Workflow For Product-Led TikTok Teams</p>
+        <h1>Plan, package, and publish brand-ready TikTok content with less drag.</h1>
+        <p>
+          ShopForge helps teams turn product ideas into posting-ready workflows with captions,
+          creative assets, approval tracking, and TikTok account connection support for publishing.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#integration">Connect TikTok</a>
+          <a class="button button-secondary" href="#how-it-works">See Workflow</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="mini-label">Workflow Snapshot</div>
+        <div class="checklist">
+          <div>1. Create product-led short-form concepts</div>
+          <div>2. Generate captions, hooks, and posting packages</div>
+          <div>3. Connect the TikTok account for account-linked workflows</div>
+          <div>4. Review content status before publishing</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <h2>How ShopForge Works</h2>
+      <p class="muted">
+        ShopForge is designed for a simple content pipeline: create ideas, shape them into ready-to-post
+        assets, and keep publishing workflows organized in one place.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>Draft Content Packages</h3>
+          <p class="muted">Build hooks, scripts, captions, and supporting publishing materials for TikTok-ready posts.</p>
+        </article>
+        <article class="card">
+          <h3>Track Account Workflow</h3>
+          <p class="muted">Keep campaigns organized with status tracking for drafts, reviews, approvals, and posting readiness.</p>
+        </article>
+        <article class="card">
+          <h3>Support TikTok Publishing</h3>
+          <p class="muted">Use TikTok account authorization to support account-linked publishing and posting workflows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="integration">
+      <h2>TikTok Integration Flow</h2>
+      <p class="muted">
+        The TikTok integration is used to connect an authorized TikTok account to ShopForge so the user can securely
+        link their account to the workflow system and support future account-based publishing actions.
+      </p>
+      <div class="steps">
+        <div class="step"><strong>Step 1:</strong> Open ShopForge and choose the TikTok connection flow.</div>
+        <div class="step"><strong>Step 2:</strong> Authorize the TikTok account through TikTok’s login and authorization experience.</div>
+        <div class="step"><strong>Step 3:</strong> Return to ShopForge with the account linked to the current workflow session.</div>
+      </div>
+    </section>
+
+    <section class="footer">
+      <strong>ShopForge</strong>
+      <p class="muted">Official website for ShopForge product information, TikTok integration review, and public legal documents.</p>
+      <div class="footer-links">
+        <a href="./terms/">Terms of Service</a>
+        <a href="./privacy/">Privacy Policy</a>
+      </div>
+    </section>
   </main>
 </body>
 </html>
