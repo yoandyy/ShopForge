@@ -30,3 +30,5 @@ After deployment, your free public URLs will be:
 
 - `https://YOUR-USERNAME.github.io/REPO-NAME/terms/`
 - `https://YOUR-USERNAME.github.io/REPO-NAME/privacy/`
+
+Pages retry marker: 2026-07-04
